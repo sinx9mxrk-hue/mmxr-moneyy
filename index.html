@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090a0c"><title>MMXR MONEY — Personal Finance</title>
+<style>
+:root{--bg:#090a0c;--panel:#111316;--panel2:#171a1e;--line:#292d32;--muted:#858b94;--text:#f1f2f3;--silver:#c7cbd0;--green:#9bc7aa;--red:#d69a9a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#252a30 0%,#090a0c 48%);color:var(--text);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:0 0 38px}
+header{padding:26px 18px 18px;max-width:900px;margin:auto;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #22262b}
+.brand{letter-spacing:4px;font-size:17px;font-weight:700}.sub{font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:5px}.pill{border:1px solid #343940;border-radius:30px;padding:7px 10px;color:#c5c9ce;font-size:10px;letter-spacing:1px}
+main{max-width:900px;margin:auto;padding:18px}
+h2{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#aeb3ba;font-weight:600;margin:25px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.card{background:linear-gradient(145deg,#171a1e,#101215);border:1px solid var(--line);border-radius:15px;padding:15px;min-width:0}
+.card.wide{grid-column:1/-1}.label{font-size:9px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}.amount{font-size:clamp(19px,5vw,27px);font-weight:550;letter-spacing:-.7px;margin-top:10px;overflow-wrap:anywhere}.amount small{font-size:11px;color:#9da3aa;font-weight:400;margin-right:4px}.hint{font-size:10px;color:var(--muted);margin-top:7px}
+.tabs{display:flex;gap:7px;margin:20px 0 4px}.tab{background:transparent;border:1px solid var(--line);color:#9da3aa;border-radius:30px;padding:9px 14px;font-size:11px}.tab.active{background:#e1e3e5;color:#111;border-color:#e1e3e5}
+form{background:#111316;border:1px solid var(--line);border-radius:16px;padding:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{margin-bottom:12px}label{display:block;font-size:10px;color:#a4aab1;margin:0 0 7px 2px;letter-spacing:.5px}
+input,select,textarea{width:100%;background:#090b0d;color:#f1f2f3;border:1px solid #30353b;border-radius:10px;padding:12px;font:13px inherit;outline:none;min-width:0}textarea{resize:vertical;min-height:68px}input:focus,select:focus,textarea:focus{border-color:#9da4ad}
+button{cursor:pointer;font:inherit}.primary{width:100%;background:#d8dadd;color:#101214;border:0;border-radius:10px;padding:13px;font-weight:650;letter-spacing:.5px}.secondary{background:#171a1e;border:1px solid #353a40;color:#d2d5d9;border-radius:9px;padding:9px 11px;font-size:11px}
+.list{display:flex;flex-direction:column;gap:8px}.tx{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#111316;border:1px solid #252a2f;border-radius:12px;padding:12px}.txmain{min-width:0}.txreason{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.txmeta{font-size:10px;color:var(--muted);margin-top:5px}.txamount{text-align:right;font-size:13px;white-space:nowrap}.income{color:var(--green)}.expense{color:var(--red)}
+.tools{display:flex;flex-wrap:wrap;gap:7px}.account-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.account-card{background:#101316;border:1px solid #292d32;border-radius:13px;padding:13px}.account-card .label{font-size:9px}.account-card .amount{font-size:18px}.empty{text-align:center;padding:25px;color:var(--muted);border:1px dashed #343940;border-radius:12px;font-size:12px}
+footer{text-align:center;color:#626971;font-size:9px;letter-spacing:2px;margin:30px 0 0}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}.card.wide{grid-column:span 2}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid .field{margin:0}.formgrid .full{grid-column:1/-1}}
+</style></head>
+<body>
+<header><div><div class="brand">MMXR <span style="font-weight:300;color:#aeb4bb">MONEY</span></div><div class="sub">PERSONAL FINANCE JOURNAL</div></div><div class="pill">PRIVATE LEDGER</div></header>
+<main>
+<section class="grid">
+ <div class="card"><div class="label">Saldo IDR</div><div class="amount" id="balIDR">Rp0</div><div class="hint">Rupiah</div></div>
+ <div class="card"><div class="label">Saldo USD</div><div class="amount" id="balUSD">$0.00</div><div class="hint">US Dollar</div></div>
+ <div class="card"><div class="label">Pemasukan IDR</div><div class="amount income" id="inIDR">Rp0</div></div>
+ <div class="card"><div class="label">Pengeluaran IDR</div><div class="amount expense" id="outIDR">Rp0</div></div>
+ <div class="card"><div class="label">Pemasukan USD</div><div class="amount income" id="inUSD">$0.00</div></div>
+ <div class="card"><div class="label">Pengeluaran USD</div><div class="amount expense" id="outUSD">$0.00</div></div>
+</section>
+<h2>Saldo berdasarkan tempat penyimpanan</h2><div class="account-grid"><div class="account-card"><div class="label">TOTAL BANK · IDR</div><div class="amount" id="bankIDR">Rp0</div></div><div class="account-card"><div class="label">TOTAL BANK · USD</div><div class="amount" id="bankUSD">$0.00</div></div><div class="account-card"><div class="label">TOTAL BROKER · IDR</div><div class="amount" id="brokerIDR">Rp0</div></div><div class="account-card"><div class="label">TOTAL BROKER · USD</div><div class="amount" id="brokerUSD">$0.00</div></div></div>
+<h2>Catat transaksi</h2>
+<div class="tabs"><button class="tab active" id="incomeTab" onclick="setType('income')">＋ Pemasukan</button><button class="tab" id="expenseTab" onclick="setType('expense')">－ Pengeluaran</button><button class="tab" id="transferTab" onclick="setType('transfer')">⇄ Transfer</button></div>
+<form id="txForm"><div class="formgrid">
+ <div class="field"><label>TANGGAL</label><input type="date" id="date" required></div>
+ <div class="field"><label>JENIS TRANSAKSI</label><select id="type"><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option><option value="transfer">Transfer antar akun</option></select></div>
+ <div class="field"><label>NOMINAL</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="Masukkan nominal" required></div>
+ <div class="field"><label>MATA UANG</label><select id="currency"><option value="IDR">IDR — Rupiah</option><option value="USD">USD — US Dollar</option></select></div>
+ <div class="field" id="accountField"><label>JENIS AKUN</label><select id="accountType"><option value="bank">Bank</option><option value="broker">Broker</option><option value="cash">Tunai / Cash</option></select></div>
+ <div class="field" id="accountNameField"><label>NAMA BANK / BROKER / AKUN</label><input id="accountName" placeholder="Contoh: BCA, BRI, HFM, Exness"></div>
+ <div class="field" id="categoryField"><label>KATEGORI</label><select id="category"></select></div>
+ <div class="field" id="partyField"><label>SUMBER / TUJUAN (OPSIONAL)</label><input id="party" placeholder="Contoh: gaji, klien, toko"></div>
+ <div class="field" id="fromField" style="display:none"><label>DARI AKUN</label><input id="fromAccount" placeholder="Contoh: BCA - Bank"></div>
+ <div class="field" id="toField" style="display:none"><label>KE AKUN</label><input id="toAccount" placeholder="Contoh: HFM - Broker"></div>
+ <div class="field full"><label>ALASAN / KETERANGAN TRANSAKSI</label><textarea id="reason" placeholder="Jelaskan uang masuk dari mana atau uang keluar untuk apa..." required></textarea></div>
+</div><button class="primary" type="submit">SIMPAN TRANSAKSI</button></form>
+<h2>Riwayat transaksi</h2>
+<div class="row" style="margin-bottom:10px"><div><label>FILTER JENIS</label><select id="filterType" onchange="render()"><option value="all">Semua</option><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option><option value="transfer">Transfer</option></select></div><div><label>FILTER MATA UANG</label><select id="filterCurrency" onchange="render()"><option value="all">Semua</option><option>IDR</option><option>USD</option></select></div></div>
+<div class="list" id="transactions"></div>
+<h2>Data & keamanan</h2><div class="tools"><button class="secondary" onclick="exportCSV()">Export CSV</button><button class="secondary" onclick="backup()">Backup JSON</button><button class="secondary" onclick="document.getElementById('restoreFile').click()">Restore JSON</button><button class="secondary" onclick="clearAll()">Hapus semua data</button><input type="file" id="restoreFile" accept="application/json" hidden onchange="restore(event)"></div>
+<div class="hint" style="line-height:1.6;margin-top:12px">MMXR Money mencatat seluruh keuangan pribadi: kebutuhan harian, kuliah, tempat tinggal, transportasi, keluarga, tagihan, bisnis, serta aktivitas trading. Setiap transaksi wajib memiliki alasan atau sumber yang jelas. Data tersimpan di browser perangkat ini; buat backup berkala. Saldo IDR dan USD dipisahkan. Gunakan Transfer untuk memindahkan uang antar bank, cash, dan broker agar tidak dihitung sebagai pemasukan/pengeluaran baru.</div>
+<footer>MMXR MONEY JOURNAL · LUXURY COMPACT EDITION</footer>
+</main>
+<script>
+const KEY='mmxr_money_v1';let data=JSON.parse(localStorage.getItem(KEY)||'[]');
+const cats={income:['Uang saku / kiriman keluarga','Gaji / upah','Freelance','Bisnis / usaha','Penjualan barang','Profit trading ditarik','Dividen / bunga','Hadiah','Pengembalian dana / refund','Transfer masuk dari pihak lain','Lainnya'],expense:['Makan & minum','Kopi / jajan','Belanja kebutuhan harian','Groceries / bahan makanan','Transportasi / bensin','Ojek / taksi / angkutan','Kos / sewa tempat tinggal','Listrik / air / internet','Pulsa / paket data','Pendidikan / kuliah','Buku / alat kuliah','Kesehatan / obat','Perawatan diri','Pakaian','Hiburan / nongkrong','Langganan aplikasi','Keluarga / sosial','Sedekah / donasi','Cicilan / pembayaran utang','Biaya administrasi bank','Biaya broker / komisi','Deposit trading','Penarikan / transfer keluar','Lainnya']};
+let current='income';
+function money(n,c){return c==='IDR'?'Rp'+new Intl.NumberFormat('id-ID',{maximumFractionDigits:0}).format(n):'$'+new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n)}
+function setType(t){current=t;document.getElementById('type').value=t;['income','expense','transfer'].forEach(k=>document.getElementById(k+'Tab').classList.toggle('active',t===k));let tr=t==='transfer';['accountField','accountNameField','categoryField','partyField'].forEach(id=>document.getElementById(id).style.display=tr?'none':'block');document.getElementById('fromField').style.display=tr?'block':'none';document.getElementById('toField').style.display=tr?'block':'none';setCats()}
+function setCats(){let t=document.getElementById('type').value;if(t!=='transfer'){document.getElementById('category').innerHTML=cats[t].map(x=>`<option>${x}</option>`).join('');document.querySelector('#reason').placeholder=t==='expense'?'Contoh: makan siang di kampus, beli bensin untuk kuliah, bayar kos bulan ini...':'Contoh: uang saku mingguan dari keluarga, gaji freelance desain, hasil penjualan...';document.querySelector('label[for=reason]')?.remove();document.querySelector('#reason').previousElementSibling.textContent=t==='expense'?'ALASAN PENGELUARAN (WAJIB DIISI)':'SUMBER / ALASAN PEMASUKAN (WAJIB DIISI)'}}
+document.getElementById('type').addEventListener('change',e=>{current=e.target.value;setType(current)});
+document.getElementById('date').value=new Date().toISOString().slice(0,10);setCats();
+document.getElementById('txForm').addEventListener('submit',e=>{e.preventDefault();let t=type.value,tx={id:Date.now(),date:date.value,type:t,amount:Number(amount.value),currency:currency.value,reason:reason.value.trim()};if(!tx.amount||tx.amount<=0||!tx.reason)return;if(t==='transfer'){tx.fromAccount=fromAccount.value.trim();tx.toAccount=toAccount.value.trim();if(!tx.fromAccount||!tx.toAccount){alert('Isi akun asal dan akun tujuan.');return}}else{tx.accountType=accountType.value;tx.accountName=accountName.value.trim()||({bank:'Bank tidak disebutkan',broker:'Broker tidak disebutkan',cash:'Tunai'}[tx.accountType]);tx.category=category.value;tx.party=party.value.trim()}data.unshift(tx);save();e.target.reset();date.value=new Date().toISOString().slice(0,10);setType(current)});
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function render(){let sums={IDR:{in:0,out:0},USD:{in:0,out:0}},accounts={bank:{IDR:0,USD:0},broker:{IDR:0,USD:0},cash:{IDR:0,USD:0}};data.forEach(x=>{if(x.type==='transfer'){let a=x.fromAccount.toLowerCase(),b=x.toAccount.toLowerCase(),kind=n=>/hfm|exness|xm|ic\s*markets|broker|metatrader|pepperstone|octafx/.test(n)?'broker':/tunai|cash/.test(n)?'cash':'bank';accounts[kind(a)][x.currency]-=x.amount;accounts[kind(b)][x.currency]+=x.amount}else{let k=x.type==='income'?'in':'out';sums[x.currency][k]+=x.amount;accounts[x.accountType||'cash'][x.currency]+=(x.type==='income'?x.amount:-x.amount)}});['bank','broker'].forEach(k=>{document.getElementById(k+'IDR').textContent=money(accounts[k].IDR,'IDR');document.getElementById(k+'USD').textContent=money(accounts[k].USD,'USD')});
+document.getElementById('balIDR').textContent=money(sums.IDR.in-sums.IDR.out,'IDR');document.getElementById('balUSD').textContent=money(sums.USD.in-sums.USD.out,'USD');
+document.getElementById('inIDR').textContent=money(sums.IDR.in,'IDR');document.getElementById('outIDR').textContent=money(sums.IDR.out,'IDR');document.getElementById('inUSD').textContent=money(sums.USD.in,'USD');document.getElementById('outUSD').textContent=money(sums.USD.out,'USD');
+let ft=document.getElementById('filterType').value,fc=document.getElementById('filterCurrency').value;let rows=data.filter(x=>(ft==='all'||x.type===ft)&&(fc==='all'||x.currency===fc));let el=document.getElementById('transactions');el.innerHTML=rows.length?rows.map(x=>`<div class="tx"><div class="txmain"><div class="txreason">${esc(x.reason)}</div><div class="txmeta">${x.date} · ${x.type==='transfer'?'TRANSFER: '+esc(x.fromAccount)+' → '+esc(x.toAccount):esc(x.accountType==='broker'?'BROKER':x.accountType==='bank'?'BANK':'CASH')+' · '+esc(x.accountName||'')+' · '+esc(x.category||'')}${x.party?' · '+esc(x.party):''}</div></div><div class="txamount ${x.type}">${x.type==='income'?'+':'−'}${money(x.amount,x.currency)}<div class="txmeta">${x.type==='income'?'MASUK':x.type==='expense'?'KELUAR':'PINDAH DANA'}</div><button class="secondary" style="margin-top:6px;padding:5px 8px" onclick="del(${x.id})">Hapus</button></div></div>`).join(''):'<div class="empty">Belum ada transaksi. Catat pemasukan atau pengeluaran pertamamu.</div>'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function del(id){if(confirm('Hapus transaksi ini?')){data=data.filter(x=>x.id!==id);save()}}
+function exportCSV(){let head=['Tanggal','Jenis','Nominal','Mata Uang','Jenis Akun','Nama Akun','Dari Akun','Ke Akun','Kategori','Sumber/Tujuan','Alasan'];let lines=[head,...data.map(x=>[x.date,x.type,x.amount,x.currency,x.accountType,x.accountName,x.fromAccount,x.toAccount,x.category,x.party,x.reason])];let csv=lines.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');download('\ufeff'+csv,'mmxr_money_transactions.csv','text/csv')}
+function backup(){download(JSON.stringify({app:'MMXR MONEY',version:2,transactions:data},null,2),'mmxr_money_backup.json','application/json')}
+function download(content,name,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let j=JSON.parse(r.result);if(!Array.isArray(j.transactions))throw 0;if(confirm('Ganti data saat ini dengan backup?')){data=j.transactions;save();alert('Backup berhasil dipulihkan.')}}catch(_){alert('File backup tidak valid.')}};r.readAsText(f);e.target.value=''}
+function clearAll(){if(confirm('Hapus seluruh riwayat transaksi? Tindakan ini tidak dapat dibatalkan.')){data=[];save()}}
+render();
+</script></body></html>
